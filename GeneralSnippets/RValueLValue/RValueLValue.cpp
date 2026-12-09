@@ -9,7 +9,7 @@ import std;
 namespace {
 
     // lvalue reference
-    void sayHello(std::string& message) {
+    void sayHello(const std::string& message) {
         std::println("sayHello [std::string&]:  {}", message);
     }
 
@@ -21,22 +21,30 @@ namespace {
     void rvalue_lvalue_01() {
 
         std::string a = "Hello";
+
         std::string b = " World";
 
-        sayHello(a);
-        sayHello(a + b);
+        sayHello(a);   // Referenz:  Alias
+
+        std::string& ra = a;  // LValue // Left Value
+
+        std::string && tmp = a + b;  // RValue // Right Value
+
+        sayHello(a + b);   // a+b: Konkatenation
     }
 
     // -------------------------------------------------------------------
 
     void helper(std::string&& message)
     {
-        sayHello(message);
-        // sayHello(std::move(message));    // casting an lvalue to an rvalue
+        sayHello(std::move(message));  // a) sayHello &&: Identität der Typen
+                            // b) sayHello &: Parameter ist ein Name
     }
 
     void rvalue_lvalue_02()
     {
+       // std::string a = "Hello";
+
         helper(std::string("Where are we going ..."));
     }
 

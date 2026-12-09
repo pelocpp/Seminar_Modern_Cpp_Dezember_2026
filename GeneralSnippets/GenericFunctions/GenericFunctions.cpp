@@ -17,6 +17,11 @@ namespace GenericFunctions {
 
     static void test_01()
     {
+        // SSO: Small String Optimization
+        std::string a = "1111111111111111111111111";
+
+        // Performanz // Python:  8 Bytes Referenz
+
         function(1, 123);
         function(2.5, 123);
         function(std::string{ "ABC" }, 123);
@@ -275,7 +280,9 @@ namespace GenericLambdasExample {
 namespace GenericFunctionsExample {
 
     // define a generic function (top-level (!))
-    static auto isGreaterThanFifty(auto n) { return n > 50; };
+    static auto isGreaterThanFifty(auto n) { 
+        return n > 50; 
+    };
 
     static void test_01()
     {

@@ -14,6 +14,10 @@ namespace {
 
         // type deduction / type inference
 
+       // x = 123
+       // x = "ABC"
+        auto y = 123.45F;    // Type Deduction // Typableitung
+
         auto a = 1;                  // int
         auto b = 7ul;                // unsigned long
         auto c = 2.0;                // double
@@ -36,6 +40,7 @@ namespace {
 
     // ---------------------------------------------------------------------
 
+    // Dictionary
     std::map<int, std::string> getFunction() {
 
         return {};
@@ -43,13 +48,13 @@ namespace {
 
     void auto_02() {
 
-        auto n{ 123 };                   // n is type of int
+       // int m;
 
-        auto result{ getFunction() };    // result is type of ...
+        auto n = 123 ;                   // n is type of int
 
-        std::map<int, std::string> result2 {
-            getFunction()
-        };
+        auto result = getFunction() ;    // result is type of ...
+
+        std::map<int, std::string> result2 = getFunction();
     }
 
     // ---------------------------------------------------------------------
@@ -60,7 +65,7 @@ namespace {
 
         std::unordered_map<int, std::string>::iterator it = anotherMap.begin();
 
-        // std::pair<int, std::string>& entry1 = *it;  // Why this line DOES NOT compile ???
+     //   std::pair<int, std::string>& entry1 = *it;  // Why this line DOES NOT compile ???
 
         auto& entry2 = *it;
     }
@@ -72,13 +77,17 @@ namespace {
         return f1 + f2;
     }
 
+
+
+
+
     auto foo(bool flag, float f, double d) -> double
     {
         if (flag) {
-            return f;
+            return d;
         }
         else {
-            return d;
+            return f;
         }
     }
 
@@ -164,7 +173,7 @@ namespace {
 
         Person hans{ "Hans" };
 
-        auto name1{ hans.getName() };
+        const auto name1 = hans.getName();
         std::println("Message: {}", name1);
 
         // but:

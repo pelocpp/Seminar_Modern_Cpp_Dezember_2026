@@ -25,7 +25,7 @@ int main()
     try
     {
         //main_accumulate();
-        //main_algorithms();
+       // main_algorithms();
         //main_all_of_any_of_none_of();
         //main_allocator();
         //main_any();
@@ -33,10 +33,10 @@ int main()
         //main_array();
         //main_array_decay();
         //main_attributes();
-        //main_auto();
+       // main_auto();
         //main_back_inserter();
         //main_bind();
-        //main_brace_initialization();
+       // main_brace_initialization();
         //main_casts();
         //main_common_type();
         //main_concepts_requires_classes();
@@ -60,12 +60,12 @@ int main()
         //main_functional_programming_legacy();
         //main_functional_programming_alternate();
         //main_generate();
-        //main_generic_functions();
+       // main_generic_functions();
         //main_initializer_list();
         //main_input_output_streams();  
         //main_invoke();
         //main_is_transparent();
-        //main_lambdas();
+       // main_lambdas();
         //main_lambda_and_closure();
         //main_lambdas_this_closure();
         //main_legacy();
@@ -75,8 +75,8 @@ int main()
         //main_metaprogramming_02(); 
         //main_modularized_standard_library();
         //main_modules_hello_world();
-        //main_move_semantics();
-        main_move_semantics_constructors();
+       // main_move_semantics();
+        //main_move_semantics_constructors();
         //main_optional();
         //main_perfect_forwarding();
         //main_placement_new();
@@ -110,7 +110,7 @@ int main()
         //main_type_erasure();
         //main_type_erasure_bookstore();
         //main_type_traits();
-        //main_unique_ptr();
+        main_unique_ptr();
         //main_variadic_templates_introduction();
         //main_variadic_templates_working_on_every_argument();
         //main_variadic_templates_sum_of_sums();
@@ -120,7 +120,7 @@ int main()
         //main_virtual_override_final();
         //main_weak_pointer();
 
-        //main_exercises();
+       // main_exercises();
     }
     catch (const std::exception& ex) {
         std::println("Exception: {}", ex.what());

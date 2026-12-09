@@ -18,8 +18,10 @@ namespace {
     // =================================================================================
 
 #ifdef _DEBUG
-    static constexpr std::size_t VectorSize = 10'000'000;         // debug
-    static constexpr std::size_t ArraySize = 10'000'000;          // debug
+    //static constexpr std::size_t VectorSize = 10'000'000;         // debug
+    //static constexpr std::size_t ArraySize = 10'000'000;
+    static constexpr std::size_t VectorSize = 100'000'000;        // release
+    static constexpr std::size_t ArraySize = 50'000'000;          // debug
 #else
     static constexpr std::size_t VectorSize = 100'000'000;        // release
     static constexpr std::size_t ArraySize = 50'000'000;          // release
@@ -246,7 +248,8 @@ namespace {
 
         ScopedTimer watch;
 
-        for (auto& elem : values) {
+        // for_each: Range-based for_Schleife
+        for (double& elem : values) {
             elem = 123.0;
         }
     }
@@ -804,29 +807,29 @@ namespace {
 
 void main_algorithms()
 {
-    // initialization of std::vector or std::array with a constant value
-    algorithms_vector_constant_initialization();
-    std::println();
-    algorithms_array_constant_initialization();
-    std::println();
+    //// initialization of std::vector or std::array with a constant value
+    //algorithms_vector_constant_initialization();
+    //std::println();
+   // algorithms_array_constant_initialization();
+    //std::println();
 
-    // initialization of std::vector or std::array with a a varying value
-    algorithms_vector_varying_initialization();
-    std::println();
-    algorithms_array_varying_initialization();
-    std::println();
+    //// initialization of std::vector or std::array with a a varying value
+    //algorithms_vector_varying_initialization();
+    //std::println();
+    //algorithms_array_varying_initialization();
+    //std::println();
 
     // using algorithms for copying ranges (std::vector or std::array)
     algorithms_vector_copying();
-    std::println();
-    algorithms_array_copying();
-    std::println();
+    //std::println();
+    //algorithms_array_copying();
+    //std::println();
 
-    // using algorithms for elementary calculations (std::vector or std::array)
-    algorithms_vector_sum_calculation();
-    std::println();
-    algorithms_array_sum_calculation();
-    std::println();
+    //// using algorithms for elementary calculations (std::vector or std::array)
+    //algorithms_vector_sum_calculation();
+    //std::println();
+    //algorithms_array_sum_calculation();
+    //std::println();
 }
 
 // =====================================================================================

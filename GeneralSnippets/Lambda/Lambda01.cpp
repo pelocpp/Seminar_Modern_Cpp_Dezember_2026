@@ -15,6 +15,55 @@ namespace {
     // =================================================================================
     // Lambdas: Anonymous Function Objects
 
+    // The signature does not need to have const &.  <====
+
+    // C++ 98
+
+    // A) freie Funktion
+    void fun(int& a)
+    {
+        int m = a;
+        a = 2 * a; 
+        std::print("{} ", a);
+    }
+
+    // C++ 98
+    class MyPrinter
+    {
+    private:
+        std::string m_header = ">>> ";
+
+    public:
+        MyPrinter(std::string header) : m_header{ header } {}
+
+        void operator () (int n) {
+
+            std::println("{}{}", m_header, n);
+        }
+
+        void tueNichts(){}
+    };
+
+
+    void lambda_00_seminar()
+    {
+        std::vector<int> vec{ 1, 2, 3 };
+
+        /*const*/ std::string header = ">>> ";
+
+        std::for_each(
+            vec.begin(),
+            vec.end(),
+            [&](int n) mutable {
+                header = header + ":";
+                std::println("{}{}", header,  n);
+            }
+        );
+
+        std::println();
+    }
+
+
     void print(int n)
     {
         std::print("{} ", n);
@@ -101,10 +150,10 @@ namespace {
         int n{ 1 };
         int m{ 2 };
 
-        auto l1{ [=] { std::println("Copy:      {} {}", n, m); } };
-        auto l2{ [&] { std::println("Reference: {} {}", n, m); } };
-        auto l3{ [&, m] { std::println("Both:      {} {}", n, m); } };
-        auto l4{ [=, &m] { std::println("More both: {} {}", n, m); } };
+        auto l1{ [=] () { std::println("Copy:      {} {}", n, m); } };
+        auto l2{ [&]() { std::println("Reference: {} {}", n, m); } };
+        auto l3{ [&, m]() { std::println("Both:      {} {}", n, m); } };
+        auto l4{ [=, &m]() { std::println("More both: {} {}", n, m); } };
 
         n = 3;
         m = 4;
@@ -117,7 +166,7 @@ namespace {
 
     void lambda_02()
     {
-        lambda_02_01();
+   //     lambda_02_01();
         lambda_02_02();
     }
 
@@ -257,11 +306,13 @@ namespace {
 
     void lambda_07()
     {
-        auto increment = [start = 123]() mutable -> std::size_t {
-
-            ++start;
-            return start;
+        auto increment = [ n = 10 ]() mutable -> int {
+          //  int n = 10;
+            n++;
+            return n;
         };
+
+//        n = 123;
 
         std::size_t value{ 0 };
 
@@ -278,6 +329,8 @@ namespace {
         auto lambdaOne = []() { std::println("One"); };
         auto lambdaTwo = []() { std::println("Two"); };
 
+       // std::vector<auto> vec;
+
         std::vector<std::function<void()>> myLambdas;
 
         myLambdas.push_back(lambdaOne);
@@ -290,11 +343,20 @@ namespace {
 
     void lambda_08_02()
     {
-        std::function<int(int, int, int)> lambdaWithThreeParams{
+        int (*fp) (int, int, int) = nullptr;
+
+        std::function< int(int, int, int) > lambdaWithThreeParams{
+            [](int x, int y, int z) -> int { return x + y + z; }
+        };
+
+        auto myLambda = [](int x, int y, int z) -> int { return x + y + z; };
+
+        // CTAD:  class template argument deduction
+        std::function lambdaWithThreeParams2{
             [](int x, int y, int z) { return x + y + z; }
         };
 
-        auto sum{ lambdaWithThreeParams(1, 2, 3) };
+        auto sum = lambdaWithThreeParams(1, 2, 3);
 
         std::println("1+2+3={}", sum);
     }
@@ -353,8 +415,10 @@ namespace {
         int m{ 2 };
 
         auto lambda{ [=] { std::println("Copy:      {} {}", n, m); } };
+        
         return lambda;
     }
+
 
     auto helper_b() {
 
@@ -362,6 +426,7 @@ namespace {
         int m{ 2 };
 
         auto lambda{ [&] { std::println("Reference: {} {}", n, m); } };
+    
         return lambda;             // I would't do this never ever :-)
     }
 
@@ -564,22 +629,23 @@ namespace {
 
 void main_lambdas()
 {
-    lambda_01();
-    lambda_02();
-    lambda_03();
-    lambda_04();
-    lambda_05();
-    lambda_06();
-    lambda_07();
-    lambda_08();
-    lambda_09();
+    //lambda_00_seminar();
+    //lambda_01();
+   // lambda_02();
+    //lambda_03();
+    //lambda_04();
+    //lambda_05();
+    //lambda_06();
+    // lambda_07();
+    //lambda_08();
+    //lambda_09();
     lambda_10();
-    lambda_11();
-    lambda_12();
-    lambda_13();
-    lambda_14();
-    lambda_15();
-    lambda_16();
+    //lambda_11();
+    //lambda_12();
+    //lambda_13();
+    //lambda_14();
+    //lambda_15();
+    //lambda_16();
 }
 
 // =====================================================================================

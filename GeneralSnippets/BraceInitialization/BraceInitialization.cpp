@@ -16,6 +16,11 @@ namespace {
         int ival{ 123 };
 
         double d1 = ival;      // Compiles
+
+        double d2{ (double) ival };
+
+
+
         // double d2{ ival };  // Error: "conversion from 'int' to 'double' requires a narrowing conversion"
     }
 
@@ -24,6 +29,15 @@ namespace {
 
     void brace_initialization_01()
     {
+        int x = 0;
+
+        int y{};
+
+
+
+
+
+
         int n{};                   // n equals 0
         float f{};                 // f equals 0.0
         double d{};                // d equals 0.0
@@ -43,6 +57,11 @@ namespace {
 
     void brace_initialization_02()
     {
+        int x = 1;
+
+        int y{ 1 };
+
+
         int n{ 1 };                // n equals 1
         float f{ 2.5f };           // f equals 2.5
         double d{ 3.5 };           // d equals 3.5
@@ -63,11 +82,12 @@ namespace {
     {
         int m_i;
         int m_j;
+        int m_k;
+
     };
 
     void brace_initialization_03()
     {
-        [[ maybe_unused]]
         struct Struct obj0;                           // uninitialized !!!
 
         struct Struct obj1 {};                        // obj1.m_i => 0, obj1.m_j => 0
@@ -77,7 +97,7 @@ namespace {
         // designated initializer syntax
         struct Struct obj3 { .m_i = 1, .m_j = 2 };    // obj2.m_i => 1, obj2.m_j => 2
 
-        struct Struct obj4 { 3 };                     // obj3.m_i => 3, obj3.m_j => 0
+        struct Struct obj4 { .m_j = 3 };                     // obj3.m_i => 3, obj3.m_j => 0
         // gcc: warning:
         // missing initializer for member 'Struct::m_j'
     }
@@ -111,7 +131,7 @@ namespace {
 
     void brace_initialization_05()
     {
-        Class obj{ 11, 12 };  // obj.m_a => 11, obj.m_b => 12
+        Class obj( 11, 12 );  // obj.m_a => 11, obj.m_b => 12
     }
 
     class AnotherClass

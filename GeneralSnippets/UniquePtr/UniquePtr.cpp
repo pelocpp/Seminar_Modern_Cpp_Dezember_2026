@@ -23,7 +23,7 @@ namespace {
         // or
         // std::unique_ptr<int> ptr1{ std::make_unique<int>(123) };
         // or
-        // auto ptr1{ std::make_unique<int>(123) };
+       // auto ptr1{ std::make_unique<int>(123) };
 
         // access value behind smart pointer
         int n = *ptr1;
@@ -36,7 +36,25 @@ namespace {
         std::println("ri:      {}", ri);
 
         // access value using raw pointer
+        //ptr1.reset();
         int* ip = ptr1.get();
+        if (ip == nullptr);
+
+        //// ZEITHAHHHHHHHHHHHHH
+        //doSomething(std::unique_ptr &);  // Arghhhhhhhhhhhhhhhhh
+
+        //doSomething(int*);  // Ginge
+
+        //doSomething(int&);  // Ginge
+
+
+
+
+
+
+        if (ip == nullptr)
+            ;
+
         (*ip)++;
         int m = *ip;
         std::println("*ip:     {}", m);
@@ -65,7 +83,14 @@ namespace {
 
     std::unique_ptr<int> loadUniquePointer()
     {
+        std::unique_ptr<int> dummy;
+
         std::unique_ptr<int> ptr{ std::make_unique<int>(100) };
+
+        // DON'T DI THIS !!!!!!!!
+        // The Compiler does it better !!!!!!!!!!!!!!!!
+        // return std::move(ptr);
+
         return ptr;
     }
 
@@ -339,6 +364,8 @@ void main_unique_ptr()
 {
     unique_pointer_01();     // getting started
     unique_pointer_02();     // interaction with functions/methods
+    
+    // HIER WEITER
     unique_pointer_03();     // accessing the allocated memory does not necessarily require the smart pointer
     unique_pointer_04();     // support of arrays
     unique_pointer_05();     // Source Sink Pattern

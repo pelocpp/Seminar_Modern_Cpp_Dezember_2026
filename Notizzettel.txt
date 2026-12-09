@@ -7,3 +7,274 @@ Guten Morgen :)
 Trainer: Peter Loos
 
 =============================================
+
+ToDo:
+
+== Performanz Algorithmen
+
+== Smart Pointer
+
+== std::initializer_list
+
+== std::variant
+
+== Ein Vergleich:  Classic vs. Modern Inheritance
+
+   inkl. Concepts
+
+== std::expected Fehlerbehandlung
+
+== std::optional
+
+== Multithreading
+
+==  Realisierung einer Ereigniswarteschlange (Event Loop )
+
+
+=============================================
+
+2 Tools:
+
+a) Github
+
+==> pelocpp
+
+b) Visual Studio
+
+=======================================================
+
+Move Semantik
+
+Neue Referenzen:   RValue
+
+=======================================================
+
+Move Semantik
+
+:-  0x000002611e4646 f0   // am Stack // wird freigegeben
+
+:-  0x000002611e4647 60   // im Vektor
+
+
+2. Durchlauf:
+
+0x000002268ceb10 00
+
+=========================================================
+
+
+C++ 11:  Redesign
+
+Rule-of-Three:  
+
+======================================================
+
+noexcept
+
+Fehler behandeln:
+
+== Exceptions  // throw // catch
+
+   Nachteil: Es wird viel Maschinencode erzeugt ...
+
+     Die Exception wird eine Ebene höher weiter transportiert
+
+	 Stack Unwinding
+
+
+   Längerer Quellcode
+
+
+Methode / Funktion:  noexcept 
+
+   ==> Hier wird kein Stack Unwinding Code erzeugt.
+
+==============================================================
+
+default
+
+class Person
+{
+   Person () = default;
+
+   Person () 
+       : m_age(0), m_height(0)
+   {}
+
+	// copy semantics
+	Person(const Person&) = delete;                     // copy c'tor
+	Person& operator= (const Person&) = delete;         // copy assignment
+
+	// move semantics
+	Person(Person&&) noexcept  = default;              // move c'tor
+	Person& operator= (Person&&) noexcept = default;   // move assignment
+
+
+
+    int m_age = 0;
+	int m_height = 0;
+    std::string m_name;
+}
+
+Person p;   // m_age: 0
+
+Ab C++  11:   Initializer
+
+=====================================================
+
+        int intArray7[10]{ };
+00007FF641B2A319  lea         rax,[intArray7]  
+00007FF641B2A320  mov         rdi,rax  
+00007FF641B2A323  xor         eax,eax  
+00007FF641B2A325  mov         ecx,28h    28h = 40 = 4 * 10
+00007FF641B2A32A  rep stos    byte ptr [rdi]  
+
+Magic:  rep  
+
+
+        double d1 = ival;      // Compiles
+00007FF65BAC9150  cvtsi2sd    xmm0,dword ptr [ival]  
+00007FF65BAC9155  movsd       mmword ptr [d1],xmm0  
+
+
+Zero-Cost Abstraction
+
+std::vector<int> vec(10);    // Size: 10 // Werte: 0
+vs.
+std::vector<int> vec{ 10 };  // Size: 1  // Wert: 10
+
+// ===================================================================
+
+Lambdas
+
+
+Was ist ein Lambda ?
+
+Eine Art von generischer Funktion
+
+===> Ein Lambda ist ein Objekt !!!!!!!!!!!!  Klasse ???
+
+
+    void fun(const int& a)
+
+        int m = a;
+00007FF6E9E09931  mov         rax,qword ptr [a]  
+00007FF6E9E09938  mov         eax,dword ptr [rax]  
+00007FF6E9E0993A  mov         dword ptr [m],eax  
+
+
+    void fun(int a)
+
+        int m = a;
+00007FF6F6728930  mov         eax,dword ptr [a]  
+00007FF6F6728936  mov         dword ptr [m],eax  
+
+First Choice bei elem. Variablen: Kopie
+
+Brauche Zugriff auf das Original:  Referenz
+
+
+First Choice bei Objekten: Referenz, um die Kopie zu vermeiden.
+
+// ============================================================
+
+Function Object  // Callable // Functor
+
+Was ist ein aufrufbares Objekt ???
+
+Was ist 
+
+[] (int n) { std::println("{}", n); }    ???
+
+Ein aufrufbares Objekt :)
+
+Cpp Insights:
+
+#include <vector>
+#include <algorithm>
+#include <print>
+
+void test()
+{
+  std::vector<int, std::allocator<int> > vec = std::vector<int, std::allocator<int> >{std::initializer_list<int>{1, 2, 3}, std::allocator<int>()};
+    
+  class __lambda_12_9
+  {
+    public: 
+    inline void operator() (int n) const
+    {
+      std::println(std::basic_format_string<char, int &>("{}"), n);
+    }
+    
+    using retType_12_9 = void (*)(int);
+    inline constexpr operator retType_12_9 () const noexcept
+    {
+      return __invoke;
+    };
+    
+    private: 
+    static inline void __invoke(int n)
+    {
+      __lambda_12_9{}.operator()(n);
+    }
+    
+    public: 
+    // inline __lambda_12_9(__lambda_12_9 &&) noexcept = default;
+    // /* constexpr */ __lambda_12_9() = default;
+  };
+  
+  std::for_each(vec.begin(), vec.end(), __lambda_12_9{});
+}
+
+
+
+// Syntactic Sugar: ????????????????????
+
+Sprachmittel, das vorhandene Sprachmittel erleichtert.
+
+auto n = 123;
+
+int n = 123;
+
+-----------------------------------------------
+
+Desugaring: :)   Vorteil:
+
+Abbilden auf Vorhandenes: 
+
+===========================================================
+
+STL Algorithmen
+---------------
+
+Die Werte eines Containers vorbelegen:
+
+Die klassische "for-Schleife"
+
+
+        int numbers[400000000];
+
+		vs.
+
+		std::array <>    Funktionell: Wie ein C-Array
+
+		Fixed-Size Array:  std::array
+
+==========================================================
+
+new und delete:
+
+Zu jedem new gehört ein delete:
+
+Death March
+
+Lösung: ===> Smart Pointer
+
+Wir verwenden new nicht mehr:  Raw Pointer
+
+======
+
+RVO:  Return Value Optimization
+
+NRVO:  Named Return Value Optimization
+

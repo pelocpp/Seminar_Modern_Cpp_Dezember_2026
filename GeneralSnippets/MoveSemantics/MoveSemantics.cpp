@@ -26,8 +26,8 @@ namespace {
         BigData& operator= (const BigData&);         // copy assignment
 
         // move semantics
-        //BigData(BigData&&) noexcept;              // move c'tor
-        //BigData& operator= (BigData&&) noexcept;  // move assignment
+        BigData(BigData&&) noexcept;              // move c'tor
+        BigData& operator= (BigData&&) noexcept;  // move assignment
 
     private:
         // private helper methods
@@ -36,8 +36,8 @@ namespace {
 
     public:
         // getter
-        std::size_t size() const;
-        bool isEmpty() const;
+        std::size_t size() const noexcept;
+        bool isEmpty() const noexcept;
     };
 
     // c'tors and d'tor
@@ -70,7 +70,11 @@ namespace {
         m_data = new int[m_size];
 
         // copy object
-        std::copy(other.m_data, other.m_data + m_size, m_data);
+        std::copy(
+            other.m_data,
+            other.m_data + m_size,
+            m_data
+        );
     }
 
     BigData& BigData::operator= (const BigData& other) {
@@ -95,15 +99,17 @@ namespace {
     // -------------------------------------------------------------------
 
     // move semantics
-    //BigData::BigData(BigData&& other) noexcept {  // move c'tor
+    BigData::BigData(BigData&& other) noexcept {  // move c'tor
 
-    //    std::println("move c'tor");
+        std::println("move c'tor");
 
-    //    m_data = other.m_data;   // shallow copy
-    //    m_size = other.m_size;
-    //    other.m_data = nullptr;  // reset source object, ownership has been moved
-    //    other.m_size = 0;
-    //}
+        // Folge von Wertzuweisungen
+
+        m_data = other.m_data;   // shallow copy
+        m_size = other.m_size;
+        other.m_data = nullptr;  // reset source object, ownership has been moved
+        other.m_size = 0;
+    }
 
     // alternate realisation
     //BigData::BigData(BigData&& other) noexcept {  // move c'tor
@@ -112,16 +118,16 @@ namespace {
 
     // -------------------------------------------------------------------
 
-    //BigData& BigData::operator= (BigData&& other) noexcept { // move-assignment
-    //    if (this != &other) {
-    //        delete[] m_data;         // release left side
-    //        m_data = other.m_data;   // shallow copy
-    //        m_size = other.m_size;   //
-    //        other.m_data = nullptr;  // reset source object, ownership has been moved
-    //        other.m_size = 0;        //
-    //    }
-    //    return *this;
-    //}
+    BigData& BigData::operator= (BigData&& other) noexcept { // move-assignment
+        if (this != &other) {
+            delete[] m_data;         // release left side
+            m_data = other.m_data;   // shallow copy
+            m_size = other.m_size;   //
+            other.m_data = nullptr;  // reset source object, ownership has been moved
+            other.m_size = 0;        //
+        }
+        return *this;
+    }
 
     // alternate realisation
     //BigData& BigData::operator= (BigData&& other) noexcept { // move-assignment
@@ -135,11 +141,11 @@ namespace {
     // -------------------------------------------------------------------
 
     // getter
-    std::size_t BigData::size() const {
+    std::size_t BigData::size() const noexcept {
         return m_size;
     }
 
-    bool BigData::isEmpty() const {
+    bool BigData::isEmpty() const noexcept {
         return m_size == 0;
     }
 
@@ -175,6 +181,7 @@ namespace {
     void move_semantics_02_move_ctor() {
 
         std::vector<BigData> vec;
+
         vec.push_back(BigData(10, 1));
     }
 
