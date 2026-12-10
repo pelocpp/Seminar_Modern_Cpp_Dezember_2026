@@ -6,6 +6,10 @@ Guten Morgen :)
 
 Trainer: Peter Loos
 
+
+peter.loos@gmx.de
+-----------------
+
 =============================================
 
 ToDo:
@@ -592,3 +596,88 @@ Variadische Templates
 ... 
 
 
+================================================================
+
+Multithreading
+
+std::thread
+
+Classic C++:  CreateThread: Einmal ausführen.  // Teure Funktion
+
+
+================================================================
+
+
+std::async
+
+
+Was haben Betriebssysteme einer gewissen Größenordnung:   Thread Pool
+
+Es gibt eine Reihe von möglicherweise schlafenden Threads.
+
+Diese können WIEDERHOLT aktiviert werden - mit einer Adresse einer Funktion.
+
+==============================================================
+
+
+std::async
+
+
+===================
+
+                ++m_counter;
+
+				// Lesen Mem nach Akku
+00007FF655001F93  mov         rax,qword ptr [this]  
+00007FF655001F9A  mov         eax,dword ptr [rax]  
+
+00007FF655001F9C  inc         eax   // Inc
+
+//   Schreiben Akku nach Mem
+00007FF655001F9E  mov         rcx,qword ptr [this]  
+00007FF655001FA5  mov         dword ptr [rcx],eax  
+
+
+
+================================================================
+
+std::unique_ptr
+
+===> Strategie:   Konstruktor & Destruktor via eines Hüllenobjekts
+
+Resources:
+
+===> Strategie:   Konstruktor eines Hüllenobjekts
+                  übernimmt eine Resource zur weiteren Verwaltung
+
+				  Resource Acquisition is Initialization: RAII
+
+Pattern:  Konstruktor ==> .lock
+          Destruktor ===> .unlock
+
+
+		std::condition_variable
+
+		Warteschlange für Ereignisse
+
+========================================================
+
+Konkurrenz
+
+Gegenseitiger Ausschluss :  Mutual Exclusion   // Mutex
+
+Kooperation: 
+
+1 Thread produziert Daten: erwartet, dass seine Daten konsumiert werden
+
+1 Thread konsumiert Daten:  erwartet, dass produzierte Daten vorhanden sind
+
+Grundlage:
+
+std::lock_guard
+
+std::unique_lock
+
+std::make_shared
+
+auto sp = std::make_shared <AnyClass> (1, 2, 3, 4, 5);
