@@ -65,16 +65,18 @@ namespace {
     }
 
     //==================================================================================
-    // std::expected
+    // std::expected  // std::optional  // std::variant
 
     std::expected<double, std::string> divide(double numerator, double denominator) {
 
         if (denominator == 0.0) {
-            return std::unexpected{ "Error: Division by zero" };
+             return std::unexpected{ "Error: Division by zero" };
+         //   return  std::expected<double, std::string>{ "Error: Division by zero" };
         }
 
-        return std::expected<double, std::string> { numerator / denominator };
+        return/* std::expected<double, std::string>*//* { */numerator / denominator /*}*/;
     }
+
 
     void excepted_01()
     {
@@ -119,7 +121,7 @@ namespace {
     std::expected<double, std::string> squareIfDivisionSuccessfulEx(double numerator, double denominator) {
 
         return divide(numerator, denominator).and_then(
-            [](auto value) {
+            [](double value) {
                 return std::expected<double, std::string>(square(value));
             }
         );
@@ -249,8 +251,8 @@ namespace {
     void excepted_05()
     {
         auto numerator = 20.0;
-        auto denominator = 2.5;         // success
-        // auto denominator = 20.0;     // error
+      //  auto denominator = 2.5;         // success
+         auto denominator = 20.0;     // error
 
         auto result = divide(numerator, denominator)
             .and_then(addFive)

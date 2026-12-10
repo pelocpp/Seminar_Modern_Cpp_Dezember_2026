@@ -15,7 +15,29 @@ namespace {
 
     void variant_01() {
 
+        //using Currency = double;
+        //using MyDouble = double;
+
+        using Currency = struct currency { double value; };
+        using MyDouble = struct myDouble { double value; };
+
+        using MyVariant = std::variant<int, Currency, MyDouble, std::string>;
+
+        MyVariant  varrr{ 123 };
+
+        struct MyData
+        {
+            int data[1000];
+        };
+
         std::variant<int, double, std::string> var{ 123 };
+
+        std::variant<int, double, std::string, MyData> var2;
+
+        {
+            auto s = sizeof(var2);
+            std::println("s: {}", s);
+        }
 
         // -------------------------------------------------
 
@@ -75,7 +97,7 @@ namespace {
 
     void variant_02() {
 
-        std::variant<int, double, std::string> var;
+        std::variant<int, double, std::string> var;   // Bad C++
 
         auto result{ std::holds_alternative<int>(var) };   // true, int is first alternative
 
@@ -153,7 +175,31 @@ namespace {
 
         // using a generic visitor (matching all types in the variant)
         auto visitor = [](const auto& elem) {
-            std::println("{}", elem);
+
+            using ElemType = std::decay <decltype (elem)> ::type;
+
+            //using ElemType = decltype (elem);
+            //using ElemTypeWithoutRef = std::remove_reference<ElemType>::type;
+            //using ElemTypeWithoutRefAndConst = std::remove_const<ElemTypeWithoutRef>::type;
+
+            // to decay: verkümmern  // verrotten: const int& ==> int
+
+            if constexpr (  std::is_same<ElemType, int>::value)
+            {
+                std::println("int: {}", elem);
+            }
+            else if constexpr (std::is_same<ElemType, double>::value)
+            {
+                std::println("double: {}", elem);
+            }
+            else if constexpr (std::is_same<ElemType, std::string>::value)
+            {
+                std::println("std::string: {}", elem);
+                std::println("Length: {}", elem.size());
+            }
+            else {
+                std::println("Unbekannt: {}", elem);
+            }
         };
 
         std::visit(visitor, var);
@@ -376,17 +422,17 @@ namespace {
 void main_variant()
 {
     variant_01();
-    variant_02();
-    variant_03();
-    variant_04();
+    //variant_02();
+    //variant_03();
+    //variant_04();
     variant_05();
-    variant_06();
-    variant_07();
-    variant_08();
-    variant_09();
-    variant_10();
-    variant_11();
-    variant_12();
+    //variant_06();
+    //variant_07();
+    //variant_08();
+    //variant_09();
+    //variant_10();
+    //variant_11();
+    //variant_12();
 }
 
 // =====================================================================================

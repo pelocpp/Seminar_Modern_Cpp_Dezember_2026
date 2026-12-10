@@ -38,23 +38,6 @@ namespace {
         // access value using raw pointer
         //ptr1.reset();
         int* ip = ptr1.get();
-        if (ip == nullptr);
-
-        //// ZEITHAHHHHHHHHHHHHH
-        //doSomething(std::unique_ptr &);  // Arghhhhhhhhhhhhhhhhh
-
-        //doSomething(int*);  // Ginge
-
-        //doSomething(int&);  // Ginge
-
-
-
-
-
-
-        if (ip == nullptr)
-            ;
-
         (*ip)++;
         int m = *ip;
         std::println("*ip:     {}", m);
@@ -94,14 +77,14 @@ namespace {
         return ptr;
     }
 
-    void storeUniquePointer(std::unique_ptr<int>& ptr)
+    void storeUniquePointer(/*const*/ std::unique_ptr<int>& ptr)
     {
         std::println("*ptr:    {}", *ptr);
         (*ptr)++;
         std::println("*ptr:    {}", *ptr);
 
         // take ownership right now:
-        // std::unique_ptr<int> ptr2{ std::move(ptr) };
+        std::unique_ptr<int> ptr2{ std::move(ptr) };
     }
 
     void storeUniquePointerSafe(const std::unique_ptr<int>& ptr)

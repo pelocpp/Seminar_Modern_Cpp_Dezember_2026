@@ -35,6 +35,7 @@ namespace BookStoreUsingDynamicPolymorphism {
         [[nodiscard]] virtual std::size_t getCount() const = 0;
     };
 
+
     template <typename T>
     concept MediaPtr = std::convertible_to<T, std::unique_ptr<IMedia>>;
 
@@ -309,12 +310,16 @@ namespace BookStoreUsingStaticPolymorphism {
         { media.getCount() } -> std::convertible_to<std::size_t>;
     };
 
+
     template <MediaConcept ... TMedia>
         requires (sizeof...(TMedia) > 0)
     class Bookstore
     {
     public:
         using StockType = std::variant<TMedia ...>;
+
+        using MyStockType = std::variant<Book, Movie>;
+
         using Stock = std::vector<StockType>;
 
     private:
@@ -528,20 +533,20 @@ namespace BookStoreUsingStaticPolymorphism {
 
 void main_type_erasure_bookstore()
 {
-    BookStoreUsingDynamicPolymorphism::test_bookstore_dynamic_polymorphism_01();  // creating a book store - media objects provided outside
-    BookStoreUsingDynamicPolymorphism::test_bookstore_dynamic_polymorphism_02();  // creating a book store - media objects provided inside
-    BookStoreUsingDynamicPolymorphism::test_bookstore_dynamic_polymorphism_03();  // demonstrating 'addMedia'
-    BookStoreUsingDynamicPolymorphism::test_bookstore_dynamic_polymorphism_04();  // measuring (virtual) method calls
-    BookStoreUsingDynamicPolymorphism::test_bookstore_dynamic_polymorphism_05();  // measuring (virtual) method calls within a book store
-    BookStoreUsingDynamicPolymorphism::test_bookstore_dynamic_polymorphism_06();  // measuring insertions into an empty bookstore
-
-    BookStoreUsingStaticPolymorphism::test_bookstore_static_polymorphism_01();    // creating a book store - media objects provided outside
-    BookStoreUsingStaticPolymorphism::test_bookstore_static_polymorphism_02();    // creating a book store - media objects provided inside
-    BookStoreUsingStaticPolymorphism::test_bookstore_static_polymorphism_03();    // demonstrating 'addMedia'
-    BookStoreUsingStaticPolymorphism::test_bookstore_static_polymorphism_04();    // measuring (static) method calls 
+   // BookStoreUsingDynamicPolymorphism::test_bookstore_dynamic_polymorphism_01();  // creating a book store - media objects provided outside
+ //  BookStoreUsingDynamicPolymorphism::test_bookstore_dynamic_polymorphism_02();  // creating a book store - media objects provided inside
+   // BookStoreUsingDynamicPolymorphism::test_bookstore_dynamic_polymorphism_03();  // demonstrating 'addMedia'
+   // BookStoreUsingDynamicPolymorphism::test_bookstore_dynamic_polymorphism_04();  // measuring (virtual) method calls
+   BookStoreUsingDynamicPolymorphism::test_bookstore_dynamic_polymorphism_05();  // measuring (virtual) method calls within a book store
+   // BookStoreUsingDynamicPolymorphism::test_bookstore_dynamic_polymorphism_06();  // measuring insertions into an empty bookstore
+   // 
+   //BookStoreUsingStaticPolymorphism::test_bookstore_static_polymorphism_01();    // creating a book store - media objects provided outside
+   // BookStoreUsingStaticPolymorphism::test_bookstore_static_polymorphism_02();    // creating a book store - media objects provided inside
+   // BookStoreUsingStaticPolymorphism::test_bookstore_static_polymorphism_03();    // demonstrating 'addMedia'
+   // BookStoreUsingStaticPolymorphism::test_bookstore_static_polymorphism_04();    // measuring (static) method calls 
     BookStoreUsingStaticPolymorphism::test_bookstore_static_polymorphism_05();    // measuring (static) method calls within a book store
-    BookStoreUsingStaticPolymorphism::test_bookstore_static_polymorphism_06();    // measuring insertions into an empty bookstore 
-    BookStoreUsingStaticPolymorphism::test_bookstore_static_polymorphism_07();    // verifying concept 'MediaConcept' with a BlueRay media
+  // BookStoreUsingStaticPolymorphism::test_bookstore_static_polymorphism_06();    // measuring insertions into an empty bookstore 
+   // BookStoreUsingStaticPolymorphism::test_bookstore_static_polymorphism_07();    // verifying concept 'MediaConcept' with a BlueRay media
 }
 
 // =====================================================================================

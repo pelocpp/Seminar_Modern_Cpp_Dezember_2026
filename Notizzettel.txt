@@ -10,28 +10,33 @@ Trainer: Peter Loos
 
 ToDo:
 
-== Performanz Algorithmen
+== Performanz Algorithmen: Jepp
 
-== Smart Pointer
+== Smart Pointer: Jepp
 
-== std::initializer_list
+== std::initializer_list: Jepp
+== std::optional: Jepp
+== std::variant: Jepp
 
-== std::variant
+== std::expected: Fehlerbehandlung
 
 == Ein Vergleich:  Classic vs. Modern Inheritance
-
    inkl. Concepts
-
-== std::expected Fehlerbehandlung
-
-== std::optional
 
 == Multithreading
 
-==  Realisierung einer Ereigniswarteschlange (Event Loop )
-
+== Realisierung einer Ereigniswarteschlange (Event Loop )
 
 =============================================
+
+C++
+
+Bjarne Stroustrup:    C with Classes  // CFront: C++ in C
+
+Alexander Alexandrowitsch Stepanow:   Generische Programmierung / Templates
+
+=============================================
+
 
 2 Tools:
 
@@ -277,4 +282,313 @@ Wir verwenden new nicht mehr:  Raw Pointer
 RVO:  Return Value Optimization
 
 NRVO:  Named Return Value Optimization
+
+==========================================================
+
+std::unique_ptr:
+
+Best Practice:  Von A nach B transportieren möchte:
+
+   Sink Pattern
+
+==========================================================
+
+Observer Pattern:
+
+Beobachter:  // Observer
+
+i) Observer selbst
+
+ii) Observable // Ziel-Objekt mit Status: Kennt seine Beobachter:
+
+   Zweites Objekt, das Beobachter kennt.
+
+
+std::shared_ptr:
+
+Problem:  Er funktioniert nicht immer : Arghhhhhhhhhhhhhhhhhh
+
+          Es kommt nicht immer zum finalen delete
+
+Kein reines C++ Problem:
+
+Lösung:   std::weak_ptr
+
+
+a) Technik dieser  std::weak_ptr Klasse
+
+b) Was ist das Problem ???
+
+
+Zyklen:
+
+A kennt B
+B kennt A
+
+Beispiel:
+
+Observer Pattern:
+
+a) Status-Objekt: Hat Zustand, für den sich Beobachter interessieren:
+
+    Wetter-Daten,  Aktien-Kurs (Polling: nicht / Über eine Notification informiert werden)
+
+b) Beobachter: Interessieren sich für Änderungen am Status-Objekt
+
+  Beobachter ===> kennt Status-Objekt
+
+c) Status-Objekt: Notification erzeugen // es muss Beobachter kennen
+
+   Man (Beobachter) kann sich am Status-Objekt abmelden (register, unregister):
+
+   Beobachter verwaltet werden (Liste, Container, ...)
+
+   Status-Objekt =====> kennt Beobachter
+
+// ================================================================
+
+Was ist die Moral von der Geschichte ??????????????????
+
+i) First Choice Smart Pointer:   Unique Ptr:  Korrekt
+
+ii) Shared Ptr:
+
+"Wir kopieren den jetzt": Welche Überlegung kommt jetzt ins Spiel:
+
+
+Ob wir die Kopie nicht mit einem Weak Ptr machen können ???
+
+Beispiel:
+
+a) Status-Objekt: Hat Zustand, für den sich Beobachter interessieren:
+
+    Wetter-Daten,  Aktien-Kurs (Polling: nicht / Über eine Notification informiert werden)
+
+	==> Status-Objekt: Shared Ptr
+
+b) Beobachter: Interessieren sich für Änderungen am Status-Objekt
+
+  Beobachter ===> kennt Status-Objekt
+
+
+  ==> Beobachter: Shared Ptr
+
+c) Status-Objekt: Notification erzeugen // es muss Beobachter kennen
+
+   Man (Beobachter) kann sich am Status-Objekt abmelden (register, unregister):
+
+   Beobachter werden im Status-Objekt verwaltet (Liste, Container, ...)
+
+   std::vector <  std::shared_ptr  > observer;
+
+      BAD: Ein Status-Objekt kann / sollte seine Beobachter nicht besitzen !!!!
+
+   oder
+
+   std::vector < std::weak_ptr > observer;
+
+      GOOD: Ein Status-Objekt "kennt" via   std::weak_ptr seine Beobachter:
+
+	     "kennt" ==> Notification:  lock ===> a) std::shared_ptr 
+
+		                                      b) EMPTY std::shared_ptr 
+
+											  Der Bobachter existiert nicht.
+
+											  Frage: Hmm, könnte diesen std::weak_ptr  
+											  aus der Liste entfernen.
+
+   Status-Objekt =====> kennt Beobachter
+
+   =============================================================================
+
+   Mini Design Übung:
+   ==================
+
+   Zwei Klassen:
+
+   class Mom;
+
+   class Child;
+
+   Anforderungen:
+
+   i) Es gibt eine Mutter und ein Kind.
+
+   ii) Das Kind kann zur Mutter sagen "Hey Mom" // Methodenaufruf: sayHelloToMom
+   
+   iii) Die Mutter kann zum Kind sagen: "Hey Child" // Methodenaufruf: sayHelloToChild
+
+   iv) Irgendwann sterben Mom und Child , Reihenfolge offen.
+
+   v) Beide Methodenaufrufe führen dann "nicht mehr zum Ziel".
+
+Aufgabe: Modellieren Sie zwei Klassen Mom und Child
+mit Smart Pointern.
+
+
+class Mom
+{
+    std::shared<Child> m_myChild;
+};
+
+
+
+class Child
+{
+    std::shared<Mom> m_myMom;
+};
+
+
+
+void simulation()
+{
+    auto mom = std::make_shared<Mom>();
+
+    auto child = std::make_shared<Child>(mom);
+}
+
+// =========================================================
+
+// int value;
+
+std::size_t value;
+
+std::string name;
+
+// ....
+
+
+hat diese Variable einen gültigen Wert
+
+if (value != 0) ....
+
+Problem: 0 könnte gültig sein
+
+if (value != -1) ....
+
+if (value != MAX_SIZE_T) ....
+
+if (name == "") ............
+
+ROBUST:
+
+int  value;
+bool isValid;
+
+
+In einem Objekt verschmelzen:  std::optional
+
+====================================================
+
+std::variant
+
+Beispiel:
+
+
+Excel // Google Sheets:   ==>  zelle / Cell
+
+Cell myCell;
+
+num. Wert  // Uhrzeit // Zeichenkette // Währung //  Datum
+
+std::variant <double, Date, std::string, int> cell;
+
+Zu einem Zeitpunkt: ein Typ
+
+Ähnlich zu union:  
+
+
+
+if compile_time 
+
+==============================================================
+
+
+Container:
+
+C#, Python, Java:
+
+Python:    [  123, "ABC", 123.456 ]  Liste
+
+              Heterogene Liste / Container
+
+C++:     a) Nicht direkt:   std::vector <T>
+  
+              Homogenen Liste / Container
+
+         b) 
+
+
+
+==================================================================
+
+warning C4834
+
+discarding return value of function with [[nodiscard]] attribute
+
+
+==================================================================
+
+All-In:
+-------
+
+Vererbung:  virtual  
+
+Type Erasure: Keine Anwendung  (  std::any, std::variant, std::function )
+
+Beispiel:
+
+Buchhandlung:
+
+Bücher, CD, DVD, BlueRay
+
+Medien
+
+a) Klassisch: Ein Buch ist ein Media Objekt // Schnittstelle
+
+i) Interface
+
+ii) std::unique_ptr und einen Container davon.
+
+iii) Vererbung über Schnittstellenzeiger
+
+
+
+b) Modern: 
+
+Pro / Contra: Diskussion
+
+i) KEINE Vererbung: Kann ein Vorteil sein, wenn es sich um externe Klassen handelt.
+
+ii)
+
+        double getPrice() const { return m_price; }
+        std::size_t getCount() const { return m_count; }
+
+		Fixierung durch in Concept:
+
+    template<typename T>
+    concept MediaConcept = requires(const T& media)
+    {
+        { media.getPrice() } -> std::convertible_to<double>;
+        { media.getCount() } -> std::convertible_to<std::size_t>;
+    };
+
+iii) Heterogener Container:   std::vector of  std::variant
+
+iv) Zugriff:  std::visit
+
+
+
+
+
+
+
+
+Variadische Templates
+---------------------
+
+... 
+
 

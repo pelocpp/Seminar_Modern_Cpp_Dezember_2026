@@ -36,7 +36,9 @@ namespace InitializerList {
     static void test_01() {
 
         // testing functions expecting lists in function call
-        int sum = adder({ 1, 2, 3, 4, 5 });
+
+        int sum = adder( { 1, 2, 3, 4, 5, 6, 7, 8 } );
+
         std::println("{}", sum);
 
         print({ 1, 2, 3, 4, 5 });
@@ -47,6 +49,7 @@ namespace InitializerList {
     static void test_02() {
 
         std::initializer_list<int> list{ 1, 2, 3, 4, 5 };
+
         std::vector<int> vec{ list };
     }
 
@@ -74,6 +77,9 @@ namespace InitializerList {
             : m_points{ points }
         {}
 
+        Polygon(std::initializer_list<double> points) 
+        {}
+
     private:
         std::vector<Point> m_points;
     };
@@ -82,11 +88,21 @@ namespace InitializerList {
 
         Polygon polygon
         {                          // c'tor Polygon - using brace initialization syntax
-            {                      // braces for std::initializer_list<Point> object
+            std::initializer_list<Point>{                      // braces for std::initializer_list<Point> object
                 { 45.0, 45.0 },    // c'tor Point - using brace initialization syntax
                 { 60.0, 60.0 },    // c'tor Point - using brace initialization syntax
                 { 120.0, 120.0 },
                 { 180.0, 180.0 }
+            }
+        };
+
+        Polygon polygonDouble
+        {                          // c'tor Polygon - using brace initialization syntax
+            std::initializer_list<double>{                      // braces for std::initializer_list<Point> object
+                45.0, 45.0 ,    // c'tor Point - using brace initialization syntax
+                60.0, 60.0 ,    // c'tor Point - using brace initialization syntax
+                120.0, 120.0 ,
+                180.0, 180.0 
             }
         };
 

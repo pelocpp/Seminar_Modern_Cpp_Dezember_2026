@@ -75,11 +75,13 @@ namespace {
     class Contact
     {
     private:
-        std::optional<std::string> m_phone;
+        std::optional<std::string> m_phone;   // ""
 
     public:
         void setPhone(const std::string& phone) { m_phone = phone; }
 
+        void clear() { m_phone.reset(); }
+        
         const std::optional<std::string>& getPhone() const { return m_phone; }
     };
 
@@ -102,6 +104,14 @@ namespace {
         else {
             std::println("No Number found!");
         }
+
+        if (true or not false)  
+            ;
+
+        if (true && false)
+            ;
+
+
     }
 
     // =================================================================================

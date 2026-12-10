@@ -60,7 +60,7 @@ namespace Literals_Color_Runtime {
     // =====================================================================================
      
     // literal operator ("cooked" version)
-    static Color operator"" _rgb(unsigned long long value) {
+    static Color operator""  _rgb (unsigned long long value) {
 
         if (value > 0xFFFFFF) {
             throw std::runtime_error("literal too large");
@@ -72,6 +72,11 @@ namespace Literals_Color_Runtime {
 
         return Color { r, g, b };
     }
+
+ //   UDL:  User Defined Literal
+
+
+//    "10:12:2026-11:38:0"_myFormat;
 
     // literal operator ("raw" version)
     static Color operator"" _rgb(const char* literal, std::size_t length) {
@@ -96,6 +101,8 @@ namespace Literals_Color_Runtime {
     }
 
     // =================================================================================
+
+    // Lexikon: Wörter
 
     static void test_02() {
 
